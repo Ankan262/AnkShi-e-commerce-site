@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnkShi | Unisex Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#4a1030; --plum:#d6336c; --rose:#ffd6e5; --bg:#fff0f5; }
+  body { margin:0; font-family:Manrope,sans-serif; background:var(--bg); color:var(--ink); }
+  h1,h2,h3 { font-family:Fraunces,serif; margin:8px 0; }
+  nav { position:sticky; top:0; z-index:2; background:var(--ink); color:#fff; display:flex; flex-wrap:wrap; gap:16px; padding:14px 20px; }
+  nav a { color:#fff; text-decoration:none; }
+  nav b { font-family:Fraunces,serif; font-size:22px; margin-right:auto; }
+  header { background:var(--plum); color:#fff; text-align:center; padding:56px 20px; }
+  header h1 { font-size:56px; }
+  main { max-width:1000px; margin:auto; padding:20px; }
+  select,input,button { font:inherit; padding:9px 12px; border-radius:8px; border:1px solid #d9ced6; }
+  button { background:var(--plum); color:#fff; border:0; cursor:pointer; }
+  button:disabled { background:#aaa; cursor:default; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin:16px 0; }
+  .card { background:#fff; border-radius:14px; padding:14px; text-align:center; }
+  .pic { font-size:70px; background:var(--rose); border-radius:10px; padding:18px 0; }
+  .card select { width:100%; margin-bottom:8px; }
+  .out { color:#b91c1c; } .in { color:#047857; }
+  .panel { background:#fff; border-radius:14px; padding:20px; margin-top:24px; }
+  footer { background:var(--ink); color:#fff; text-align:center; padding:20px; margin-top:32px; }
+  html { scroll-behavior:smooth; }
+  header { background:linear-gradient(120deg,#d6336c,#f783ac,#a61e4d); background-size:200% 200%; animation:flow 8s ease infinite; }
+  header h1 { animation:rise 1s ease; }
+  .card { animation:rise .6s ease both; transition:transform .25s, box-shadow .25s; }
+  .card:hover { transform:translateY(-8px); box-shadow:0 12px 24px #d6336c44; }
+  .panel { scroll-margin-top:70px; }
+  .reveal { opacity:0; transform:translateY(30px); transition:.7s; }
+  .reveal.show { opacity:1; transform:none; }
+  .panel input { display:block; width:100%; box-sizing:border-box; margin:8px 0; }
+  @keyframes flow { 50% { background-position:100% 50%; } }
+  @keyframes rise { from { opacity:0; transform:translateY(30px); } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+  .sizes { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:10px; }
+  .sizes button { background:#fff; color:var(--ink); border:2px solid var(--plum); padding:5px 10px; }
+  .sizes button.on { background:var(--plum); color:#fff; }
+  #slide { max-width:320px; margin:auto; min-height:190px; }
+  textarea { width:100%; box-sizing:border-box; min-height:140px; font:inherit; margin-top:8px; }
+  nav { position:fixed; top:0; bottom:0; left:0; width:210px; box-sizing:border-box; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:8px; padding:24px 16px; overflow-y:auto; }
+  nav b { margin:0 0 16px; font-size:30px; color:#ffa8c5; }
+  nav a, nav .link { display:block; text-align:left; background:none; color:#fff; padding:8px 10px; border-radius:8px; }
+  nav a:hover, nav .link:hover { background:#ffffff22; }
+  header, main, footer { margin-left:210px; }
+  header { padding:80px 20px; }
+  header h1 { font-size:96px; margin:0; letter-spacing:4px; text-shadow:0 6px 24px #4a103099; }
+  header p { font-size:20px; font-weight:700; }
+  main { max-width:1100px; padding:32px; }
+  .grid { gap:28px; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  .card { padding:20px; box-shadow:0 4px 16px #d6336c22; animation:fade .8s ease both; }
+  .filters { gap:14px; margin-bottom:24px; }
+  #slide { max-width:none; min-height:220px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:40px; }
+  @keyframes fade { from { opacity:0; } }
+  @media (max-width:750px) {
+    nav { position:sticky; bottom:auto; width:auto; flex-direction:row; overflow-x:auto; padding:10px; white-space:nowrap; }
+    nav b { margin:0 8px 0 0; font-size:22px; }
+    header, main, footer { margin-left:0; }
+    header h1 { font-size:56px; }
+    main { padding:16px; }
+    #slide { gap:8px; }
+    #slide .card { padding:8px; font-size:12px; }
+    #slide .pic { font-size:40px; }
+  }
+  #cats { display:contents; } #shop { scroll-margin-top:70px; }
+  .topbar { position:sticky; top:0; z-index:3; margin-left:210px; background:#fff; padding:12px 32px; box-shadow:0 2px 10px #4a103022; }
+  .topbar .filters { margin:0; align-items:center; }
+  #items .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #shop { scroll-margin-top:90px; }
+  @media (max-width:1000px) { #items .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:750px) { .topbar { position:static; margin-left:0; padding:10px; } }
+  main { max-width:none; }
+  header { padding:36px 20px; background:radial-gradient(circle at 12% 30%,#ffffff33 0 70px,transparent 71px), radial-gradient(circle at 88% 75%,#ffffff26 0 110px,transparent 111px), repeating-linear-gradient(45deg,#ffffff18 0 2px,transparent 2px 22px), linear-gradient(120deg,#a61e4d,#d6336c,#f783ac); animation:none; }
+  header h1 { font-size:48px; }
+  header p { font-size:16px; margin:6px 0; }
+  header .quote { font-family:Fraunces,serif; font-size:24px; }
+  fieldset { border:1px solid #d9ced6; border-radius:8px; margin:8px 0; display:flex; flex-wrap:wrap; gap:16px; }
+  .panel fieldset input { display:inline; width:auto; }
+  nav summary { cursor:pointer; padding:8px 10px; } nav table { width:100%; text-align:center; font-size:14px; }
+  header { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; overflow:hidden; }
+  header > div { flex:1; align-self:center; }
+  .model { width:120px; flex:none; animation:ramp 8s ease-in-out infinite alternate; }
+  .model.him { --dir:-1; }
+  .leg { transform-box:fill-box; transform-origin:top center; animation:step .9s ease-in-out infinite alternate; }
+  .l2 { animation-delay:-.9s; }
+  @keyframes step { from { transform:rotate(14deg); } to { transform:rotate(-14deg); } }
+  @keyframes ramp { to { transform:translateX(calc(var(--dir,1) * 6vw)); } }
+  @media (max-width:750px) { .model { width:64px; } }
+  @media (prefers-reduced-motion:reduce) { .model, .leg { animation:none; } }
+  header { position:relative; justify-content:center; min-height:310px; box-sizing:border-box; }
+  header > div:not(.walker) { flex:0 1 420px; position:relative; z-index:1; }
+  .walker { position:absolute; bottom:8px; width:120px; transition:left 4s linear, right 4s linear; }
+  .walker.her { left:2%; } .walker.him { right:2%; }
+  .arrived .walker.her { left:max(2%, calc(50% - 340px)); } .arrived .walker.him { right:max(2%, calc(50% - 340px)); }
+  .model { animation:none; display:block; }
+  .leg { animation:none; transition:transform .4s; }
+  .walking .leg { animation:step .5s ease-in-out infinite alternate; }
+  .walking .l2 { animation-delay:-.5s; }
+  .talk .her .ptr { transform:rotate(-110deg); } .talk .him .ptr { transform:rotate(110deg); }
+  .bubble { position:absolute; bottom:100%; left:50%; width:130px; margin-left:-65px; padding:8px; background:#fff; color:var(--ink); border-radius:16px; font-weight:700; font-size:14px; text-align:center; transform:scale(0); transition:transform .3s; z-index:2; }
+  .talk .bubble { transform:scale(1); }
+  @media (max-width:750px) { header { padding-bottom:170px; } .walker { width:64px; } .bubble { width:90px; margin-left:-45px; font-size:11px; } }
+  @media (prefers-reduced-motion:reduce) { .walker { transition:none; } .walking .leg { animation:none; } }
+</style>
+</head>
+<body>
+<nav><b>AnkShi</b><select id="lang" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option></select><a href="#shop" data-t>Shop</a><a href="#cart"><span data-t>Cart</span> (<span id="num">0</span>)</a><a href="#help" data-t>Customer service</a><div id="cats"></div>
+<details><summary data-t>Size chart</summary>
+<table><tr><th data-t>Size</th><th data-t>Chest</th><th data-t>Waist</th></tr>
+<tr><td>S</td><td>36"</td><td>30"</td></tr><tr><td>M</td><td>38"</td><td>32"</td></tr><tr><td>L</td><td>40"</td><td>34"</td></tr><tr><td>XL</td><td>42"</td><td>36"</td></tr></table>
+</details></nav>
+<div class="topbar">
+    <div class="filters">
+      <select id="who"><option value="" data-t>Everyone</option><option value="Men" data-t>Men</option><option value="Women" data-t>Women</option></select>
+      <select id="cat"><option value="" data-t>All categories</option></select>
+      <select id="price"><option value="" data-t>Price range</option><option value="0-700" data-t>Low (up to Tk 700)</option><option value="701-1500" data-t>Medium (Tk 701 to 1500)</option><option value="1501-99999" data-t>High (above Tk 1500)</option></select>
+      <label><input type="checkbox" id="stock"> <span data-t>In stock only</span></label>
+      <input id="search" placeholder="Search">
+    </div>
+</div>
+<header><div class="walker her"><span class="bubble"></span><svg class="model her" viewBox="0 0 120 195" role="img" aria-label="Female model walking"><path d="M38 26q2-24 22-24t22 24l4 30H34z" fill="#3b1d2e"/><g class="leg l1"><rect x="46" y="108" width="12" height="76" rx="5" fill="#f1c27d"/><rect x="44" y="180" width="20" height="10" rx="4" fill="#a61e4d"/></g><g class="leg l2"><rect x="62" y="108" width="12" height="76" rx="5" fill="#f1c27d"/><rect x="60" y="180" width="20" height="10" rx="4" fill="#a61e4d"/></g><rect class="leg l2" x="31" y="56" width="9" height="56" rx="4" fill="#f1c27d"/><rect class="leg l1 ptr" x="80" y="56" width="9" height="56" rx="4" fill="#f1c27d"/><path d="M46 52h28l16 80H30z" fill="#7b2cbf"/><circle cx="60" cy="30" r="17" fill="#f1c27d"/><path d="M43 26q8-18 34 0q-4-22-17-22t-17 22z" fill="#3b1d2e"/><path d="M27 116v-4q8-12 16 0v4" fill="none" stroke="#a61e4d" stroke-width="3"/><path d="M24 115h22l4 20H20z" fill="#ffd43b"/></svg></div><div><h1>AnkShi</h1><p class="quote" id="quote">Wear what feels like you.</p><p data-t>Clothing for everyone.</p></div><div class="walker him"><span class="bubble"></span><svg class="model him" viewBox="0 0 120 195" role="img" aria-label="Male model walking"><g class="leg l1"><rect x="46" y="108" width="12" height="76" rx="5" fill="#343a40"/><rect x="44" y="180" width="20" height="10" rx="4" fill="#fff"/></g><g class="leg l2"><rect x="62" y="108" width="12" height="76" rx="5" fill="#343a40"/><rect x="60" y="180" width="20" height="10" rx="4" fill="#fff"/></g><rect class="leg l2 ptr" x="31" y="56" width="9" height="56" rx="4" fill="#1e3a5f"/><rect class="leg l1" x="80" y="56" width="9" height="56" rx="4" fill="#1e3a5f"/><path d="M38 52h44l-4 62H42z" fill="#1e3a5f"/><path d="M52 52h16l-8 30z" fill="#fff"/><circle cx="60" cy="30" r="17" fill="#f1c27d"/><path d="M43 27q0-20 18-20t16 20q-14-12-34 0z" fill="#22151c"/><rect x="42" y="106" width="36" height="7" fill="#8d5524"/></svg></div></header>
+<main>
+  <section><h2 data-t>Top picks</h2><div id="slide"></div></section>
+  <section id="shop">
+    <div id="items"></div>
+  </section>
+  <section class="panel" id="cart">
+    <h2 data-t>Your cart</h2>
+    <div id="lines"></div>
+    <h3 id="total"></h3>
+    <form id="order">
+      <input id="cname" placeholder="Your name" required>
+      <input id="phone" type="tel" placeholder="Phone number" required>
+      <input id="address" placeholder="Delivery address" required>
+      <fieldset>
+        <legend data-t>Payment method</legend>
+        <label><input type="radio" name="pay" value="bKash" required> bKash</label>
+        <label><input type="radio" name="pay" value="Nagad"> Nagad</label>
+        <label><input type="radio" name="pay" value="Cash on delivery"> <span data-t>Cash on delivery</span></label>
+      </fieldset>
+      <p data-t>For bKash or Nagad, pay only after we confirm your order by email. Never share your PIN or OTP.</p>
+      <button data-t>Place order</button>
+    </form>
+    <div id="copybox"></div>
+    <p id="msg" role="status"></p>
+  </section>
+  <section class="panel" id="help">
+    <h2 data-t>Customer service</h2>
+    <p>Questions about size, stock or an order? <a href="mailto:rahmanankan787@gmail.com?subject=AnkShi%20support">Email us</a>.</p>
+    
+  </section>
+</main>
+<footer>© 2026 AnkShi</footer>
+<script>
+const clothes = ["S","M","L","XL"], shoes = ["38","39","40","41","42"], waist = ["30","32","34","36"], free = ["Free size"];
+// who, category, name, price, icon, sizes, in stock
+const products = [
+  ["Men","Shirt","Oxford shirt",950,"👔",clothes,true],
+  ["Men","T-shirt","Basic tee",450,"👕",clothes,true],
+  ["Men","Jacket","Denim jacket",2200,"🧥",clothes,true],
+  ["Men","Pant","Slim chino",1200,"👖",waist,true],
+  ["Men","Shoes","Casual sneakers",2500,"👟",shoes,false],
+  ["Men","Belt","Leather belt",600,"➰",free,true],
+  ["Men","Wallet","Leather wallet",550,"👛",free,true],
+  ["Women","Kurti","Printed kurti",1100,"👚",clothes,true],
+  ["Women","Saree","Cotton saree",1800,"🥻",free,true],
+  ["Women","Dress","Summer dress",1600,"👗",clothes,false],
+  ["Women","Shirt","Casual shirt",850,"👔",clothes,true],
+  ["Women","Jacket","Light jacket",1900,"🧥",clothes,true],
+  ["Women","Pant","Wide leg pant",1100,"👖",waist,true],
+  ["Women","Shoes","Flat shoes",1300,"🥿",shoes,true],
+  ["Women","Belt","Slim belt",400,"➰",free,true],
+  ["Women","Wallet","Purse wallet",700,"👜",free,false],
+  ["Men","Shirt","Check shirt",800,"👔",clothes,true],
+  ["Men","T-shirt","Polo T-shirt",650,"👕",clothes,true],
+  ["Men","Jacket","Hoodie jacket",1500,"🧥",clothes,true],
+  ["Men","Pant","Denim jeans",1400,"👖",waist,true],
+  ["Men","Shoes","Formal shoes",2800,"👞",shoes,true],
+  ["Men","Panjabi","Cotton panjabi",1350,"🥼",clothes,true],
+  ["Women","Kurti","Embroidered kurti",1450,"👚",clothes,true],
+  ["Women","Saree","Silk saree",3500,"🥻",free,true],
+  ["Women","Dress","Party gown",2900,"👗",clothes,true],
+  ["Women","T-shirt","Oversized tee",500,"👕",clothes,true],
+  ["Women","Shoes","Heels",1700,"👠",shoes,true],
+  ["Women","Wallet","Handbag",1250,"👜",free,true]
+];
+const $ = id => document.getElementById(id);
+const bn = {"Wear what feels like you.":"যা পরলে নিজেকে নিজের মনে হয়, তা-ই পরুন।","Price range":"দামের সীমা","Low (up to Tk 700)":"কম (৳700 পর্যন্ত)","Medium (Tk 701 to 1500)":"মাঝারি (৳701 থেকে 1500)","High (above Tk 1500)":"বেশি (৳1500 এর উপরে)","Payment method":"পেমেন্ট পদ্ধতি","Cash on delivery":"ক্যাশ অন ডেলিভারি","For bKash or Nagad, pay only after we confirm your order by email. Never share your PIN or OTP.":"বিকাশ বা নগদে পেমেন্ট করবেন ইমেইলে অর্ডার কনফার্ম হওয়ার পর। PIN বা OTP কাউকে দেবেন না।","Place order":"অর্ডার করুন","Size chart":"সাইজ চার্ট","Size":"সাইজ","Chest":"বুক","Waist":"কোমর","Shop":"কেনাকাটা","Cart":"কার্ট","Customer service":"কাস্টমার সার্ভিস","Clothing for everyone.":"সবার জন্য পোশাক। ক্যাশ অন ডেলিভারি।","Top picks":"বাছাই করা পণ্য","Everyone":"সবাই","Men":"ছেলেদের","Women":"মেয়েদের","All categories":"সব ক্যাটাগরি","Any price":"যেকোনো দাম","Up to Tk 700":"৳700 পর্যন্ত","Tk 701 to 1500":"৳701 থেকে 1500","Above Tk 1500":"৳1500 এর বেশি","In stock only":"শুধু স্টকে থাকা","Your cart":"আপনার কার্ট","Send order by email":"ইমেইলে অর্ডার পাঠান","In stock":"স্টকে আছে","Out of stock":"স্টক শেষ","Add to cart":"কার্টে যোগ করুন","Remove":"বাদ দিন","Total":"মোট","Select a size first":"আগে সাইজ বেছে নিন","Added":"যোগ হয়েছে","Shirt":"শার্ট","T-shirt":"টি-শার্ট","Jacket":"জ্যাকেট","Pant":"প্যান্ট","Shoes":"জুতা","Belt":"বেল্ট","Wallet":"মানিব্যাগ","Kurti":"কুর্তি","Saree":"শাড়ি","Dress":"ড্রেস","Panjabi":"পাঞ্জাবি","All items":"সব পণ্য"};
+let lang = "en";
+try { lang = localStorage.getItem("ankshiLang") || "en"; } catch {}
+const t = x => lang === "bn" && bn[x] || x;
+const money = n => (lang === "bn" ? "৳" : "Tk ") + n;
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("ankshi")) || []; } catch {}
+
+[...new Set(products.map(p => p[1]))].forEach(c => { const o = new Option(c, c); o.setAttribute("data-t", ""); $("cat").add(o); });
+
+function drawItems() {
+  const q = $("search").value.toLowerCase();
+  const [min,max] = ($("price").value || "0-99999").split("-").map(Number);
+  const list = products.filter(([who,cat,name,price,,,ok]) =>
+    (!$("who").value || who === $("who").value) &&
+    (!$("cat").value || cat === $("cat").value) &&
+    price >= min && price <= max &&
+    (!$("stock").checked || ok) &&
+    name.toLowerCase().includes(q));
+  $("items").innerHTML = list.length ? "" : "<p>No items match. Change a filter.</p>";
+  [list].forEach(items => {
+    if (!items.length) return;
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    items.forEach(([who,cat,name,price,icon,sizes,ok]) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="pic">${icon}</div><h3>${name}</h3><p>${t(cat)}, ${money(price)}</p>
+        <p class="${ok ? "in" : "out"}">${t(ok ? "In stock" : "Out of stock")}</p>
+        <div class="sizes"></div><p class="note" role="status"></p>`;
+      let size = sizes.length === 1 ? sizes[0] : "";
+      sizes.forEach(x => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.textContent = x;
+        if (x === size) chip.className = "on";
+        chip.onclick = () => {
+          size = x;
+          card.querySelectorAll(".sizes button").forEach(c => c.classList.toggle("on", c === chip));
+          card.querySelector(".note").textContent = "";
+        };
+        card.querySelector(".sizes").append(chip);
+      });
+      const b = document.createElement("button");
+      b.textContent = t("Add to cart");
+      b.disabled = !ok;
+      b.onclick = () => {
+        if (!size) return card.querySelector(".note").textContent = t("Select a size first");
+        cart.push({ name: `${who} ${name}`, size, price });
+        save();
+        card.querySelector(".note").textContent = t("Added");
+      };
+      card.append(b);
+      grid.append(card);
+    });
+    $("items").append(grid);
+  });
+}
+
+function save() {
+  try { localStorage.setItem("ankshi", JSON.stringify(cart)); } catch {}
+  $("msg").textContent = "";
+  drawCart();
+}
+
+function drawCart() {
+  $("lines").replaceChildren(...cart.map((item,i) => {
+    const p = document.createElement("p");
+    p.textContent = `${item.name} (${item.size}) ${money(item.price)} `;
+    const b = document.createElement("button");
+    b.textContent = t("Remove");
+    b.onclick = () => { cart.splice(i,1); save(); };
+    p.append(b);
+    return p;
+  }));
+  $("num").textContent = cart.length;
+  $("total").textContent = t("Total") + ": " + money(cart.reduce((sum,x) => sum + x.price, 0));
+}
+
+["who","cat","price","stock"].forEach(id => $(id).addEventListener("change", () => { drawItems(); $("shop").scrollIntoView(); }));
+$("search").addEventListener("input", drawItems);
+$("order").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!cart.length) return $("msg").textContent = "Your cart is empty.";
+  const body = cart.map(x => `${x.name}, size ${x.size}, Tk ${x.price}`).join("\n")
+    + `\nTotal: Tk ${cart.reduce((sum,x) => sum + x.price, 0)} \nPayment: ${new FormData($("order")).get("pay")}\n\nName: ${$("cname").value}\nPhone: ${$("phone").value}\nAddress: ${$("address").value}`;
+  location.href = "mailto:rahmanankan787@gmail.com?subject=" + encodeURIComponent("AnkShi order") + "&body=" + encodeURIComponent(body);
+  $("msg").textContent = "Your email app should open. Press Send there. If it does not open, copy the text below and email it to rahmanankan787@gmail.com.";
+  const area = document.createElement("textarea");
+  area.value = body;
+  area.readOnly = true;
+  $("copybox").replaceChildren(area);
+});
+["", ...new Set(products.map(p => p[1]))].forEach(c => {
+  const b = document.createElement("button");
+  b.className = "link";
+  b.textContent = c || "All items";
+  b.setAttribute("data-t", "");
+  b.onclick = () => { $("cat").value = c; drawItems(); $("shop").scrollIntoView(); };
+  $("cats").append(b);
+});
+function translate() {
+  document.querySelectorAll("[data-t]").forEach(el => { el.dataset.en ||= el.textContent; el.textContent = t(el.dataset.en); });
+  drawItems();
+  drawCart();
+}
+$("lang").value = lang;
+$("lang").onchange = () => {
+  lang = $("lang").value;
+  try { localStorage.setItem("ankshiLang", lang); } catch {}
+  translate();
+};
+translate();
+let top3 = 0;
+function slide() {
+  const picks = [0,7,2,9,4,18,23,24,25];
+  $("slide").replaceChildren(...[0,1,2].map(i => {
+    const [,,name,price,icon] = products[picks[(top3 + i) % picks.length]];
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<div class="pic">${icon}</div><h3>${name}</h3><p>${money(price)}</p>`;
+    return card;
+  }));
+  top3 += 3;
+}
+slide();
+setInterval(slide, 3500);
+const watcher = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("show")), { threshold: .1 });
+document.querySelectorAll(".panel").forEach(p => { p.classList.add("reveal"); watcher.observe(p); });
+const quotes = "Wear what feels like you.|Style starts with confidence.|Dress for the day you want.|Simple can be striking.|Your outfit speaks before you do.|Comfort is always in style.|Colour your own story.|Good shoes, good mood.|Be bold, be you.|Fit matters more than price.|One jacket can change everything.|Small details make the look.|Confidence is the best layer.|Choose pieces you love.|Fashion is fun, so play.|Wear it your way.|Calm colours, strong presence.|A clean shirt never fails.|Dress up your ordinary days.|Your style, your rules.|Buy less, style more.|Let your clothes smile too.|Elegance is quiet.|Every day is a ramp.|Mix it, match it, own it.|A good belt ties it together.|Pink is a state of mind.|Denim goes everywhere.|Walk like you chose it.|Classic never gets old.|Soft fabric, soft heart.|Stand out without shouting.|Fresh look, fresh start.|Your wardrobe should feel like home.|Tradition looks good on you.|A saree tells a story.|Panjabi days are happy days.|Sneakers for wherever life goes.|Carry only what you need, stylishly.|Layers bring life to a look.|Black never argues.|White feels like a new page.|Wear kindness with everything.|Smart is a choice.|Easy outfits, big energy.|Find your signature piece.|Trends pass, taste stays.|Look sharp, feel light.|Made for him, her and everyone.|Today looks good on you.".split("|");
+let quoteNo = 0;
+setInterval(() => { $("quote").textContent = quotes[++quoteNo % quotes.length]; }, 60000);
+const lines = [["Best clothing store!","Buy from here!"],["Look at AnkShi!","New styles for all!"],["I love this outfit!","Shop now!"]];
+const stage = document.querySelector("header");
+let show = 0;
+function walk() {
+  stage.classList.add("arrived", "walking");
+  setTimeout(() => {
+    stage.querySelectorAll(".bubble").forEach((b,i) => b.textContent = lines[show % lines.length][i]);
+    show++;
+    stage.classList.remove("walking");
+    stage.classList.add("talk");
+  }, 4000);
+  setTimeout(() => { stage.classList.remove("talk", "arrived"); stage.classList.add("walking"); }, 8500);
+  setTimeout(() => stage.classList.remove("walking"), 12500);
+}
+setTimeout(walk, 500);
+setInterval(walk, 13500);
+</script>
+</body>
+</html>
