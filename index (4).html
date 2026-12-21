@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnkShi | Unisex Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#4a1030; --plum:#d6336c; --rose:#ffd6e5; --bg:#fff0f5; }
+  body { margin:0; font-family:Manrope,sans-serif; background:var(--bg); color:var(--ink); }
+  h1,h2,h3 { font-family:Fraunces,serif; margin:8px 0; }
+  nav { position:sticky; top:0; z-index:2; background:var(--ink); color:#fff; display:flex; flex-wrap:wrap; gap:16px; padding:14px 20px; }
+  nav a { color:#fff; text-decoration:none; }
+  nav b { font-family:Fraunces,serif; font-size:22px; margin-right:auto; }
+  header { background:var(--plum); color:#fff; text-align:center; padding:56px 20px; }
+  header h1 { font-size:56px; }
+  main { max-width:1000px; margin:auto; padding:20px; }
+  select,input,button { font:inherit; padding:9px 12px; border-radius:8px; border:1px solid #d9ced6; }
+  button { background:var(--plum); color:#fff; border:0; cursor:pointer; }
+  button:disabled { background:#aaa; cursor:default; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; margin:16px 0; }
+  .card { background:#fff; border-radius:14px; padding:14px; text-align:center; }
+  .pic { font-size:70px; background:var(--rose); border-radius:10px; padding:18px 0; }
+  .card select { width:100%; margin-bottom:8px; }
+  .out { color:#b91c1c; } .in { color:#047857; }
+  .panel { background:#fff; border-radius:14px; padding:20px; margin-top:24px; }
+  footer { background:var(--ink); color:#fff; text-align:center; padding:20px; margin-top:32px; }
+  html { scroll-behavior:smooth; }
+  header { background:linear-gradient(120deg,#d6336c,#f783ac,#a61e4d); background-size:200% 200%; animation:flow 8s ease infinite; }
+  header h1 { animation:rise 1s ease; }
+  .card { animation:rise .6s ease both; transition:transform .25s, box-shadow .25s; }
+  .card:hover { transform:translateY(-8px); box-shadow:0 12px 24px #d6336c44; }
+  .panel { scroll-margin-top:70px; }
+  .reveal { opacity:0; transform:translateY(30px); transition:.7s; }
+  .reveal.show { opacity:1; transform:none; }
+  .panel input { display:block; width:100%; box-sizing:border-box; margin:8px 0; }
+  @keyframes flow { 50% { background-position:100% 50%; } }
+  @keyframes rise { from { opacity:0; transform:translateY(30px); } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<nav><b>AnkShi</b><a href="#shop">Shop</a><a href="#cart">Cart (<span id="num">0</span>)</a><a href="#help">Customer service</a></nav>
+<header><h1>AnkShi</h1><p>Clothing for everyone. Cash on delivery.</p></header>
+<main>
+  <section id="shop">
+    <div class="filters">
+      <select id="who"><option value="">Everyone</option><option>Men</option><option>Women</option></select>
+      <select id="cat"><option value="">All categories</option></select>
+      <select id="price"><option value="">Any price</option><option value="0-700">Up to ৳700</option><option value="701-1500">৳701 to ৳1500</option><option value="1501-99999">Above ৳1500</option></select>
+      <label><input type="checkbox" id="stock"> In stock only</label>
+      <input id="search" placeholder="Search">
+    </div>
+    <div id="items"></div>
+  </section>
+  <section class="panel" id="cart">
+    <h2>Your cart</h2>
+    <div id="lines"></div>
+    <h3 id="total"></h3>
+    <form id="order">
+      <input id="cname" placeholder="Your name" required>
+      <input id="phone" type="tel" placeholder="Phone number" required>
+      <input id="address" placeholder="Delivery address" required>
+      <button>Send order by email</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+  <section class="panel" id="help">
+    <h2>Customer service</h2>
+    <p>Questions about size, stock or an order? <a href="mailto:rahmanankan787@gmail.com?subject=AnkShi%20support">Email us</a>.</p>
+    <p>Size guide: S (chest 36"), M (38"), L (40"), XL (42").</p>
+  </section>
+</main>
+<footer>© 2026 AnkShi</footer>
+<script>
+const clothes = ["S","M","L","XL"], shoes = ["38","39","40","41","42"], waist = ["30","32","34","36"], free = ["Free size"];
+// who, category, name, price, icon, sizes, in stock
+const products = [
+  ["Men","Shirt","Oxford shirt",950,"👔",clothes,true],
+  ["Men","T-shirt","Basic tee",450,"👕",clothes,true],
+  ["Men","Jacket","Denim jacket",2200,"🧥",clothes,true],
+  ["Men","Pant","Slim chino",1200,"👖",waist,true],
+  ["Men","Shoes","Casual sneakers",2500,"👟",shoes,false],
+  ["Men","Belt","Leather belt",600,"➰",free,true],
+  ["Men","Wallet","Leather wallet",550,"👛",free,true],
+  ["Women","Kurti","Printed kurti",1100,"👚",clothes,true],
+  ["Women","Saree","Cotton saree",1800,"🥻",free,true],
+  ["Women","Dress","Summer dress",1600,"👗",clothes,false],
+  ["Women","Shirt","Casual shirt",850,"👔",clothes,true],
+  ["Women","Jacket","Light jacket",1900,"🧥",clothes,true],
+  ["Women","Pant","Wide leg pant",1100,"👖",waist,true],
+  ["Women","Shoes","Flat shoes",1300,"🥿",shoes,true],
+  ["Women","Belt","Slim belt",400,"➰",free,true],
+  ["Women","Wallet","Purse wallet",700,"👜",free,false]
+];
+const $ = id => document.getElementById(id);
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("ankshi")) || []; } catch {}
+
+[...new Set(products.map(p => p[1]))].forEach(c => $("cat").add(new Option(c)));
+
+function drawItems() {
+  const q = $("search").value.toLowerCase();
+  const [min,max] = ($("price").value || "0-99999").split("-").map(Number);
+  const list = products.filter(([who,cat,name,price,,,ok]) =>
+    (!$("who").value || who === $("who").value) &&
+    (!$("cat").value || cat === $("cat").value) &&
+    price >= min && price <= max &&
+    (!$("stock").checked || ok) &&
+    name.toLowerCase().includes(q));
+  $("items").innerHTML = list.length ? "" : "<p>No items match. Change a filter.</p>";
+  ["Men","Women"].forEach(group => {
+    const items = list.filter(p => p[0] === group);
+    if (!items.length) return;
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    items.forEach(([who,cat,name,price,icon,sizes,ok]) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="pic">${icon}</div><h3>${name}</h3><p>${cat}, ৳${price}</p>
+        <p class="${ok ? "in" : "out"}">${ok ? "In stock" : "Out of stock"}</p>
+        <select aria-label="Size">${sizes.map(s => `<option>${s}</option>`).join("")}</select>`;
+      const b = document.createElement("button");
+      b.textContent = "Add to cart";
+      b.disabled = !ok;
+      b.onclick = () => {
+        cart.push({ name: `${who} ${name}`, size: card.querySelector("select").value, price });
+        save();
+      };
+      card.append(b);
+      grid.append(card);
+    });
+    const h = document.createElement("h2");
+    h.textContent = group;
+    $("items").append(h, grid);
+  });
+}
+
+function save() {
+  try { localStorage.setItem("ankshi", JSON.stringify(cart)); } catch {}
+  $("msg").textContent = "";
+  drawCart();
+}
+
+function drawCart() {
+  $("lines").replaceChildren(...cart.map((item,i) => {
+    const p = document.createElement("p");
+    p.textContent = `${item.name} (${item.size}) ৳${item.price} `;
+    const b = document.createElement("button");
+    b.textContent = "Remove";
+    b.onclick = () => { cart.splice(i,1); save(); };
+    p.append(b);
+    return p;
+  }));
+  $("num").textContent = cart.length;
+  $("total").textContent = "Total: ৳" + cart.reduce((sum,x) => sum + x.price, 0);
+}
+
+["who","cat","price","stock"].forEach(id => $(id).addEventListener("change", drawItems));
+$("search").addEventListener("input", drawItems);
+$("order").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!cart.length) return $("msg").textContent = "Your cart is empty.";
+  const body = cart.map(x => `${x.name}, size ${x.size}, ৳${x.price}`).join("\n")
+    + `\n${$("total").textContent} (cash on delivery)\n\nName: ${$("cname").value}\nPhone: ${$("phone").value}\nAddress: ${$("address").value}`;
+  location.href = "mailto:rahmanankan787@gmail.com?subject=" + encodeURIComponent("AnkShi order") + "&body=" + encodeURIComponent(body);
+  $("msg").textContent = "Your email app should open. Press Send there to place the order.";
+});
+drawItems();
+drawCart();
+const watcher = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("show")), { threshold: .1 });
+document.querySelectorAll(".panel").forEach(p => { p.classList.add("reveal"); watcher.observe(p); });
+</script>
+</body>
+</html>
